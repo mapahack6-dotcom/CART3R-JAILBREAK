@@ -1,18 +1,19 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { targets } from '../scripts/release/common.mjs';
 
-// The release workflow builds one target per entry in scripts/release/common.mjs. Every
-// place that lists builds has to name them all, or a platform is told there is no
-// build for it while a release carries one.
-test('the website and the README name every published build', async () => {
+// This fork publishes no PandaCode releases. Until its first signed release, the
+// only supported download path is the Windows x64 CI artifact.
+test('the website and README advertise only the supported Unlocked Windows build', async () => {
   const site = await readFile(new URL('../website/src/lib/distribution.ts', import.meta.url), 'utf8');
   const readme = await readFile(new URL('../README.md', import.meta.url), 'utf8');
-  const missing = [];
-  for (const [target, config] of Object.entries(targets)) {
-    if (!site.includes(config.asset)) missing.push(`${target}: the website does not link ${config.asset}`);
-    if (!readme.includes(config.asset)) missing.push(`${target}: the README does not link ${config.asset}`);
-  }
-  assert.deepEqual(missing, []);
+  const workflow = await readFile(new URL('../.github/workflows/windows-build.yml', import.meta.url), 'utf8');
+  assert.match(site, /mapahack6-dotcom\/CART3R-JAILBREAK/);
+  assert.match(site, /Windows.*x64/);
+  assert.match(site, /windows-build\.yml/);
+  assert.match(readme, /Windows x64 executable is being validated/);
+  assert.match(readme, /Unlocked releases/);
+  assert.match(workflow, /runs-on: windows-latest/);
+  assert.match(workflow, /Unlocked-By-POMEROL-Windows-x64/);
+  assert.doesNotMatch(site + readme, /PandaCode-(?:macOS|Windows|Linux)/);
 });
