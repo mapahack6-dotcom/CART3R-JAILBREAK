@@ -1,8 +1,8 @@
 [package]
 name = "pandacode"
 version = "0.3.194"
-description = "CART3R.JAILBREAK — a native workspace for AI coding agents"
-authors = ["CART3R.JAILBREAK contributors"]
+description = "Unlocked By ░P░O░M░E░R░O░L░ — a native AI coding workspace"
+authors = ["░P░O░M░E░R░O░L░ and contributors"]
 edition = "2021"
 
 [lib]
