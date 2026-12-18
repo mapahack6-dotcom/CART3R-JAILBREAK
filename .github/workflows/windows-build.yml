@@ -56,3 +56,11 @@ jobs:
             throw "Desktop application exited during startup with code $($process.ExitCode)"
           }
           Stop-Process -Id $process.Id -Force
+
+      - name: Publish Windows executable artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: CART3R-JAILBREAK-Windows-x64
+          path: src-tauri/target/release/pandacode.exe
+          if-no-files-found: error
+          retention-days: 14
