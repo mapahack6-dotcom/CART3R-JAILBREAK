@@ -1,8 +1,8 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "CART3R.JAILBREAK",
+  "productName": "Unlocked By ░P░O░M░E░R░O░L░",
   "version": "0.3.194",
-  "identifier": "com.cart3r.jailbreak",
+  "identifier": "com.pomerol.unlocked",
   "build": {
     "beforeDevCommand": "npm run dev",
     "devUrl": "http://127.0.0.1:1420",
@@ -13,7 +13,7 @@
     "macOSPrivateApi": true,
     "windows": [
       {
-        "title": "CART3R.JAILBREAK",
+        "title": "Unlocked By ░P░O░M░E░R░O░L░",
         "width": 1440,
         "height": 940,
         "minWidth": 860,
