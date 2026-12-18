@@ -3633,7 +3633,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "cart3r-jailbreak"
+name = "pandacode"
 version = "0.3.194"
 dependencies = [
  "arboard",
