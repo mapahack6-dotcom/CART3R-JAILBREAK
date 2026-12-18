@@ -30,12 +30,14 @@ test('no app source references the paid PandaCode service or the old support por
   assert.deepEqual(offenders, []);
 });
 
-test('updates come only from signed GitHub Releases, and nothing reads license keys', async () => {
+test('this fork does not contact the upstream updater or read signing keys', async () => {
   const config = JSON.parse(await readFile(join(root, 'src-tauri', 'tauri.conf.json'), 'utf8'));
-  assert.deepEqual(config.plugins?.updater?.endpoints, ['https://github.com/aicodeking/pandacode/releases/latest/download/latest.json']);
-  assert.match(config.plugins.updater.pubkey, /^[A-Za-z0-9+/=]{40,}$/, 'a public key verifies every update');
-  // Update files are produced only by builds that hold the signing key (scripts/release/build.mjs).
+  assert.equal(config.plugins?.updater, undefined, 'no PandaCode release endpoint is configured');
   assert.equal(config.bundle.createUpdaterArtifacts, undefined);
+  const native = await readFile(join(root, 'src-tauri', 'src', 'lib.rs'), 'utf8');
+  assert.ok(!native.includes('tauri_plugin_updater'), 'the native updater plugin is not registered');
+  const main = await readFile(join(root, 'src', 'main.ts'), 'utf8');
+  assert.ok(!main.includes('startAppUpdates'), 'the updater is not started by the workspace');
   const build = await readFile(join(root, 'src-tauri', 'build.rs'), 'utf8');
   assert.ok(!/PUBLIC_KEY/.test(build));
 });
