@@ -50,7 +50,7 @@ jobs:
       - name: Smoke-test desktop executable
         shell: pwsh
         run: |
-          $exe = Resolve-Path "src-tauri/target/release/pandacode.exe"
+          $exe = Resolve-Path "src-tauri/target/release/cart3r-jailbreak.exe"
           $process = Start-Process -FilePath $exe -PassThru
           Start-Sleep -Seconds 12
           $process.Refresh()
