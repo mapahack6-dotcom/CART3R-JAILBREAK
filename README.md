@@ -1,4 +1,4 @@
-# CART3R.JAILBREAK
+# Unlocked By ░P░O░M░E░R░O░L░
 
 A Windows-first native desktop workspace for AI coding agents. Built on the PandaCode
 desktop codebase, with Rust, Tauri 2, SQLite and TypeScript. The goal is a focused
@@ -7,7 +7,7 @@ terminal access, Git review and adaptive themes.
 
 **This is a fork of PandaCode:** https://github.com/aicodeking/pandacode
 
-CART3R.JAILBREAK retains the upstream PandaCode license and third-party notices.
+Unlocked By ░P░O░M░E░R░O░L░ retains the upstream PandaCode license and third-party notices.
 The PandaCode License is MIT-based and requires public forks to retain this attribution
 in the README and in a user-visible place in the application. See [LICENSE](LICENSE).
 
