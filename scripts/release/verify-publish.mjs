@@ -13,7 +13,9 @@ const MANIFEST = 'latest.json';
 const SBOM_COVERAGE = 'SBOM-COVERAGE.json';
 
 async function defaultPubkey() {
-  return (await json(resolve(root, 'src-tauri/tauri.conf.json'))).plugins.updater.pubkey;
+  const key = (await json(resolve(root, 'src-tauri/tauri.conf.json'))).plugins?.updater?.pubkey;
+  if (!key) throw new Error('Unlocked has no updater signing key configured; signed updater releases are disabled.');
+  return key;
 }
 
 async function verifyChecksum(directory, asset) {
