@@ -7,9 +7,9 @@ import { onWindowFocus, windowFocused } from './window-focus.ts';
 import { typingRecently, typingSessionWait } from './stream-priority.ts';
 import { onReducedMotionChange, prefersReducedMotion } from './reduced-motion';
 
-const WORD = 'CART3R';
+const WORD = 'UNLOCKED';
 const SCALE = 0.7;
-const TONES = ['team', 'plan', 'remote', 'edit', 'team', 'saver', 'plan', 'team', 'worktree'];
+const TONES = ['team', 'plan', 'remote', 'edit', 'team', 'saver', 'plan', 'worktree'];
 interface Span { left: number; width: number }
 
 /** Keep the word readable; a tight title bar gets a full-size panda instead. */
