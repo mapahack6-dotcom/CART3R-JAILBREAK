@@ -7,6 +7,7 @@ export const PROJECT_LINKS = {
   issues: 'https://github.com/mapahack6-dotcom/CART3R-JAILBREAK/issues',
   license: 'https://github.com/mapahack6-dotcom/CART3R-JAILBREAK/blob/main/LICENSE',
   notices: 'https://github.com/mapahack6-dotcom/CART3R-JAILBREAK/blob/main/THIRD_PARTY_NOTICES.md',
+  releases: 'https://github.com/mapahack6-dotcom/CART3R-JAILBREAK/releases',
 } as const;
 
 const link = (label: string, url: string) =>
