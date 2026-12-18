@@ -7,7 +7,7 @@ import { onWindowFocus, windowFocused } from './window-focus.ts';
 import { typingRecently, typingSessionWait } from './stream-priority.ts';
 import { onReducedMotionChange, prefersReducedMotion } from './reduced-motion';
 
-const WORD = 'PandaCode';
+const WORD = 'CART3R';
 const SCALE = 0.7;
 const TONES = ['team', 'plan', 'remote', 'edit', 'team', 'saver', 'plan', 'team', 'worktree'];
 interface Span { left: number; width: number }
@@ -23,9 +23,11 @@ export function desktopBrandFit(available: number, width: number, height: number
 /** Perches follow the actual glyph advances and ascenders on this platform. */
 export function desktopBrandLayout(spans: readonly Span[], ascents: readonly number[], baseline: number) {
   const centre = (i: number) => spans[i].left + spans[i].width / 2;
-  const end = spans[8].left + spans[8].width;
-  const px = [end + REST_GAP + HALF_WIDTH, centre(7) + PERCH_OFFSET_D, centre(5)];
-  return { px, ph: [0, ascents[7] - SINK, ascents[5] - SINK], passes: passTimes(spans.map((_, i) => centre(i)), px), baseline, width: px[0] + HALF_WIDTH + 2 };
+  const last = spans.length - 1;
+  const middle = Math.floor(last / 2);
+  const end = spans[last].left + spans[last].width;
+  const px = [end + REST_GAP + HALF_WIDTH, centre(last) + PERCH_OFFSET_D, centre(middle)];
+  return { px, ph: [0, ascents[last] - SINK, ascents[middle] - SINK], passes: passTimes(spans.map((_, i) => centre(i)), px), baseline, width: px[0] + HALF_WIDTH + 2 };
 }
 
 /** A missing destination clears in place; it must never fly to a hidden sidebar's zero rect. */
