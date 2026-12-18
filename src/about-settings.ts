@@ -1,7 +1,7 @@
 import { call, preview, webMode } from './bridge';
 import { icon } from './dom';
+import { APP_FULL_NAME } from './brand';
 
-/** Public project links. */
 export const PROJECT_LINKS = {
   repository: 'https://github.com/mapahack6-dotcom/CART3R-JAILBREAK',
   issues: 'https://github.com/mapahack6-dotcom/CART3R-JAILBREAK/issues',
@@ -14,8 +14,9 @@ const link = (label: string, url: string) =>
 
 export function aboutSettingsHtml(): string {
   return `<div class="settings-group settings-about" aria-labelledby="settings-about-heading">
-    <div class="setting-row"><div><strong id="settings-about-heading">About CART3R.JAILBREAK</strong><small class="settings-about-version">Version …</small></div></div>
-    <div class="setting-row"><div><strong>Upstream attribution</strong><small>This is a fork of PandaCode.</small></div><div class="settings-row-actions">${link('PandaCode upstream', 'https://github.com/aicodeking/pandacode')}</div></div>
+    <div class="setting-row"><div><strong id="settings-about-heading">About ${APP_FULL_NAME}</strong><small class="settings-about-version">Version …</small></div></div>
+    <div class="setting-row"><div><strong>Created by</strong><small>░P░O░M░E░R░O░L░</small></div></div>
+    <div class="setting-row"><div><strong>Upstream attribution</strong><small>This desktop application is based on PandaCode.</small></div><div class="settings-row-actions">${link('PandaCode upstream', 'https://github.com/aicodeking/pandacode')}</div></div>
     <div class="setting-row"><div><strong>License</strong><small>Open source. No account or telemetry.</small></div><div class="settings-row-actions">${link('License', PROJECT_LINKS.license)}<button type="button" class="secondary-button" data-about-notices>Third-party notices${icon('forward')}</button></div></div>
     <div class="setting-row"><div><strong>Source code</strong><small>Project repository and issue tracking.</small></div><div class="settings-row-actions">${link('GitHub repository', PROJECT_LINKS.repository)}${link('Issues', PROJECT_LINKS.issues)}</div></div>
   </div>`;
@@ -32,11 +33,8 @@ export function mountAboutSettings(host: HTMLElement): () => void {
   let disposed = false;
   const notices = host.querySelector<HTMLButtonElement>('[data-about-notices]');
   notices?.addEventListener('click', openNotices);
-  if (version) {
-    appVersion()
-      .then(value => { if (!disposed) version.textContent = `Version ${value}`; })
-      .catch(() => { if (!disposed) version.textContent = 'Version unavailable'; });
-  }
+  if (version) appVersion().then(value => { if (!disposed) version.textContent = `Version ${value}`; })
+    .catch(() => { if (!disposed) version.textContent = 'Version unavailable'; });
   return () => { disposed = true; notices?.removeEventListener('click', openNotices); };
 }
 
