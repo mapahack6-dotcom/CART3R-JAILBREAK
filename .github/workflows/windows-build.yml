@@ -1,0 +1,56 @@
+name: Windows desktop build
+
+on:
+  push:
+    branches: [main, "cart3r/**"]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows-x64:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: x86_64-pc-windows-msvc
+
+      - name: Cache Rust build
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Build frontend
+        run: npm run build
+
+      - name: Build native Windows application
+        run: cargo build --release --manifest-path src-tauri/Cargo.toml
+
+      - name: Smoke-test desktop executable
+        shell: pwsh
+        run: |
+          $exe = Resolve-Path "src-tauri/target/release/pandacode.exe"
+          $process = Start-Process -FilePath $exe -PassThru
+          Start-Sleep -Seconds 12
+          $process.Refresh()
+          if ($process.HasExited) {
+            throw "Desktop application exited during startup with code $($process.ExitCode)"
+          }
+          Stop-Process -Id $process.Id -Force
