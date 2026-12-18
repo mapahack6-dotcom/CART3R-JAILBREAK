@@ -1,34 +1,19 @@
-# PandaCode
+# CART3R.JAILBREAK
 
-A small, native desktop workspace for coding agents. PandaCode runs the coding
-CLIs you already use — **Claude Code, Codex, Kimi Code, OpenCode, GLM Coding
-Plan, Xiaomi MiMo and Alibaba Token Plan** (through Claude Code), **GitHub Copilot CLI, Antigravity,
-xAI's Grok Build, DeepSeek, Command Code, Cline, Kilo Code, Devin CLI, Hermes Agent and Cursor CLI** (through ACP), **ZCode** (through its app-server protocol), **Pi** and its
-fork **omp** (through Pi's RPC mode), and Meta's **Muse Code** (through its MSP
-protocol) — side by side, with your projects, Git, a
-terminal and a browser in one window.
+A Windows-first native desktop workspace for AI coding agents. Built on the PandaCode
+desktop codebase, with Rust, Tauri 2, SQLite and TypeScript. The goal is a focused
+coding command center with project workspaces, agent conversations, model selection,
+terminal access, Git review and adaptive themes.
 
-PandaCode is free and open source under the [PandaCode License](LICENSE), the MIT
-License with one addition: forks that are used commercially or released publicly
-must say "This is a fork of PandaCode" and link to this repository. There is no
-account, no license key and no telemetry.
+**This is a fork of PandaCode:** https://github.com/aicodeking/pandacode
 
-Built with Tauri 2, Rust, SQLite and plain TypeScript. It uses the operating
-system's webview: no bundled Chromium, resident Node server, React runtime or
-embedded editor engine.
+CART3R.JAILBREAK retains the upstream PandaCode license and third-party notices.
+The PandaCode License is MIT-based and requires public forks to retain this attribution
+in the README and in a user-visible place in the application. See [LICENSE](LICENSE).
 
-<p align="center">
-  <b>Download:</b>
-  <a href="https://github.com/aicodeking/pandacode/releases/latest/download/PandaCode-macOS-arm64.dmg">macOS (Apple silicon)</a> ·
-  <a href="https://github.com/aicodeking/pandacode/releases/latest/download/PandaCode-macOS-x64.dmg">macOS (Intel)</a> ·
-  <a href="https://github.com/aicodeking/pandacode/releases/latest/download/PandaCode-Windows-x64-setup.exe">Windows x64</a> ·
-  <a href="https://github.com/aicodeking/pandacode/releases/latest/download/PandaCode-Windows-arm64-setup.exe">Windows arm64</a> ·
-  <a href="https://github.com/aicodeking/pandacode/releases/latest/download/PandaCode-Linux-x86_64.AppImage">Linux x64</a> ·
-  <a href="https://github.com/aicodeking/pandacode/releases/latest/download/PandaCode-Linux-aarch64.AppImage">Linux arm64</a> ·
-  <a href="https://github.com/aicodeking/pandacode/releases">All releases</a> ·
-  <a href="https://testflight.apple.com/join/TpY9PjJe">iPhone (TestFlight)</a> ·
-  <a href="docs/app-store/sideloading.md">iPhone (SideStore/AltStore)</a>
-</p>
+Windows x64 is the first target. Release installers will be published here after the
+branding, updater signing and Windows build pipeline are configured. Until then,
+follow the development setup below to build from source.
 
 <p align="center">
   <img src="docs/screenshots/conversation.webp" alt="PandaCode with a finished Claude Code task as one turn card over a dusk alpine scene, with the task sidebar, the prompt box and the Changes inspector" width="100%">
