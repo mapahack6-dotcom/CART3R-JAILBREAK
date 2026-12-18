@@ -1,3 +1,4 @@
+pub mod brand;
 mod account_config;
 mod boot_commands;
 #[cfg(any(target_os = "macos", test))]
