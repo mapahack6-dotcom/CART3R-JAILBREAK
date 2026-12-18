@@ -55,7 +55,45 @@ jobs:
           if ($process.HasExited) {
             throw "Desktop application exited during startup with code $($process.ExitCode)"
           }
+          # Capture the real native window, not a mockup, for the project screenshots.
+          try {
+            Add-Type -AssemblyName System.Drawing
+            Add-Type -TypeDefinition @"
+          using System;
+          using System.Runtime.InteropServices;
+          public static class UnlockedWindowCapture {
+            [StructLayout(LayoutKind.Sequential)]
+            public struct RECT { public int Left; public int Top; public int Right; public int Bottom; }
+            [DllImport("user32.dll")]
+            public static extern bool GetWindowRect(IntPtr hWnd, out RECT rect);
+          }
+          "@
+            $process.Refresh()
+            $handle = $process.MainWindowHandle
+            if ($handle -eq [IntPtr]::Zero) { throw "The desktop window handle was not available." }
+            $rect = New-Object UnlockedWindowCapture+RECT
+            if (-not [UnlockedWindowCapture]::GetWindowRect($handle, [ref]$rect)) { throw "Could not read the desktop window bounds." }
+            $width = $rect.Right - $rect.Left
+            $height = $rect.Bottom - $rect.Top
+            if ($width -lt 400 -or $height -lt 300) { throw "The desktop window bounds are too small to capture." }
+            $bitmap = New-Object System.Drawing.Bitmap($width, $height)
+            $graphics = [System.Drawing.Graphics]::FromImage($bitmap)
+            $graphics.CopyFromScreen($rect.Left, $rect.Top, 0, 0, $bitmap.Size)
+            $bitmap.Save("Unlocked-By-POMEROL-Windows.png", [System.Drawing.Imaging.ImageFormat]::Png)
+            $graphics.Dispose()
+            $bitmap.Dispose()
+          } catch {
+            Write-Warning "Could not capture the desktop screenshot: $_"
+          }
           Stop-Process -Id $process.Id -Force
+
+      - name: Publish native desktop screenshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: Unlocked-By-POMEROL-Screenshot-Windows-x64
+          path: Unlocked-By-POMEROL-Windows.png
+          if-no-files-found: warn
+          retention-days: 14
 
       - name: Publish Windows executable artifact
         uses: actions/upload-artifact@v4
