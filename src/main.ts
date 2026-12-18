@@ -1,3 +1,5 @@
+import { APP_NAME } from './brand';
+document.title = APP_NAME;
 import { copyToClipboard } from './clipboard.ts';
 import { decodeHandoff, historicalProvider } from './provider-handoff';
 import { ACCOUNT_SWITCH_PREFIX, accountSwitchDetail } from './account-switch-note';
