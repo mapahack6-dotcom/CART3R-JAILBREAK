@@ -1,6 +1,6 @@
 # Unlocked By ░P░O░M░E░R░O░L░
 
-A Windows-first native desktop workspace for AI coding agents. Built on the PandaCode
+A Windows-first native desktop workspace for AI coding agents. Built on an established open-source desktop codebase (PandaCode upstream),
 desktop codebase, with Rust, Tauri 2, SQLite and TypeScript. The goal is a focused
 coding command center with project workspaces, agent conversations, model selection,
 terminal access, Git review and adaptive themes.
@@ -15,7 +15,7 @@ Windows x64 is the first target. Windows release builds are validated by the rep
 follow the development setup below to build from source.
 
 <p align="center">
-  <img src="docs/screenshots/conversation.webp" alt="PandaCode with a finished Claude Code task as one turn card over a dusk alpine scene, with the task sidebar, the prompt box and the Changes inspector" width="100%">
+  <img src="docs/screenshots/conversation.webp" alt="Unlocked with a finished Claude Code task as one turn card over a dusk alpine scene, with the task sidebar, the prompt box and the Changes inspector" width="100%">
 </p>
 
 ## Features
@@ -138,7 +138,7 @@ follow the development setup below to build from source.
 
 ### Run it anywhere
 
-- **PandaCode Connect.** Sign in with GitHub to start and control tasks on your other
+- **Unlocked Connect.** Sign in with GitHub to start and control tasks on your other
   computers over an end-to-end encrypted relay. Off until you sign in. See
   [remote access](docs/remote-access.md).
 - **Mobile app.** Watch, steer and approve tasks from an iPhone or Android phone; tasks
@@ -239,14 +239,14 @@ Voice dictation inserts a draft without sending it. Transcribe on your computer 
 
 ## Privacy
 
-- **No telemetry, no analytics, no accounts.** PandaCode does not phone home.
-- **Crash reports stay on your computer.** After a crash PandaCode restarts itself
+- **No telemetry, no analytics, no accounts.** Unlocked does not phone home.
+- **Crash reports stay on your computer.** After a crash Unlocked restarts itself
   and keeps a plain-text report in `crash-reports/` in its app data folder: the 10
   newest crash reports and 5 window reports. A report holds the panic message, if any,
   which can include file paths, text from your work or a credential that was in that
   message (nothing is redacted), and a backtrace, so check it before you share it. Reports older than 90 days are deleted when a new report is written,
-  each time PandaCode starts and about once a day while it runs, so one stays longer only
-  while PandaCode is not running. `crash-guard.json` in the app data folder itself, not
+  each time Unlocked starts and about once a day while it runs, so one stays longer only
+  while Unlocked is not running. `crash-guard.json` in the app data folder itself, not
   in `crash-reports/` (`crash-guard-serve.json` for a headless `serve` host), holds the times of the
   crashes in the 10 minutes before the latest one (at most 10; a time more than 10
   minutes old is dropped at the next crash, when PandaCode or a `serve` host next starts
@@ -264,7 +264,7 @@ Voice dictation inserts a draft without sending it. Transcribe on your computer 
   and Linux, so it can pass 1 MB by what it writes in that time, and on Windows only when
   a restart begins). The guard's own few lines go to `crash-guard.log` (moved to
   `crash-guard.log.1` past 1 MB when a guard starts). Both logs and their `.1` files are
-  deleted once they have not been written for 90 days, checked when PandaCode starts and
+  deleted once they have not been written for 90 days, checked when Unlocked starts and
   about once a day while it runs; a restarted host never deletes its own
   `serve-restart.log`, so that one goes at a later start. Empty `.lock` files beside
   the two state files coordinate their updates.
@@ -287,7 +287,7 @@ Voice dictation inserts a draft without sending it. Transcribe on your computer 
   `%LOCALAPPDATA%\ai.pandacode.desktop\`, on macOS WebKit normally keeps it under
   `~/Library/WebKit/ai.pandacode.desktop/` (see
   [what a launch restores](docs/crash-recovery.md#what-a-launch-restores)). On Linux
-  PandaCode makes that folder readable only by your user at every start; on Windows and
+  Unlocked makes that folder readable only by your user at every start; on Windows and
   macOS it changes no permissions, so who can read drafts depends on what the web view
   and the parent folders allow.
 - **Your code stays on your machine.** Projects, conversations and settings are
@@ -312,7 +312,7 @@ Voice dictation inserts a draft without sending it. Transcribe on your computer 
   fetching remote feature flags (it uses its defaults) and can't take sessions
   started remotely on this computer.
 
-PandaCode checks public information and makes requests for features you use.
+Unlocked checks public information and makes requests for features you use.
 The table below lists background and optional network activity: what each request
 sends, where it goes and what starts it.
 
@@ -320,17 +320,17 @@ sends, where it goes and what starts it.
 | --- | --- | --- |
 | Latest versions of installed coding CLIs | `formulae.brew.sh`, `downloads.claude.ai`, `api.github.com`, `cdn.kimi.com`, `registry.npmjs.org`, `releases.openai.com`, `storage.googleapis.com`, `pypi.org` | About every 6 hours |
 | Plan usage checks for your signed-in agents | That agent's provider | When you open the menu bar item or the Usage dialog, and in Settings → Providers when account pools are shown (once, then at most every 5 minutes on window focus, or when you click Refresh) |
-| Background Claude warm-up (on by default; desktop Settings → Agents → Warm up Claude ahead of time): PandaCode starts Claude Code and your configured MCP servers in the background before you send a message, so the reply begins sooner. At most one warm process waits, with a 15-second idle timeout that a matching warm-up request renews. The app uses it only if your message would launch the same command with the same tools | Claude Code may contact your configured model provider at startup, as it does when you send a message; your configured MCP servers may make their own network requests | When an eligible idle local Claude thread (not running, not a bot's or team's thread, not remote or cloud) stays open after a short dwell (including when you open a new draft) or remains visible after its run ends. Clicking to focus the prompt, typing, pasting or moving the pointer onto Send can also start a warm-up. Save-Data and `prefers-reduced-data` skip dwell and run-end requests. In macOS Low Power Mode, those requests can only renew a matching process already waiting. Turning the setting off disables warm-up |
-| Asking your Claude Code for usage when PandaCode can't read it (on by default; Settings → Providers → Claude Code → Let PandaCode ask Claude Code for usage when it can’t read it): PandaCode runs your installed Claude Code once, `claude -p /usage` (a local command: no model call, nothing billed), with only its config folder, network and process settings (its telemetry, error reports, nonessential traffic and self-update turned off for this run), which lets Claude Code refresh and save its own login if it needs to, as when you open it (it may answer from its own snapshot instead). PandaCode never writes Claude Code's credentials | Whatever Claude Code itself contacts to refresh its login and read usage (Anthropic) | Only during a Claude usage check that can't read usage (an expired, rejected or missing login, a Keychain or network problem, a rate limit with no saved reading; never for an API-key or other non-subscription setup, a locked Keychain or a Keychain read you denied unless you press Refresh), at most once per Claude setup every 15 minutes (a Refresh you press may run it once more), less often while runs keep failing (up to every 2 hours), never two at once, and never inside a rate limit's server-set wait (after it, a new rate limit with no or an old saved reading may run it); never while the setting is off |
+| Background Claude warm-up (on by default; desktop Settings → Agents → Warm up Claude ahead of time): Unlocked starts Claude Code and your configured MCP servers in the background before you send a message, so the reply begins sooner. At most one warm process waits, with a 15-second idle timeout that a matching warm-up request renews. The app uses it only if your message would launch the same command with the same tools | Claude Code may contact your configured model provider at startup, as it does when you send a message; your configured MCP servers may make their own network requests | When an eligible idle local Claude thread (not running, not a bot's or team's thread, not remote or cloud) stays open after a short dwell (including when you open a new draft) or remains visible after its run ends. Clicking to focus the prompt, typing, pasting or moving the pointer onto Send can also start a warm-up. Save-Data and `prefers-reduced-data` skip dwell and run-end requests. In macOS Low Power Mode, those requests can only renew a matching process already waiting. Turning the setting off disables warm-up |
+| Asking your Claude Code for usage when PandaCode can't read it (on by default; Settings → Providers → Claude Code → Let PandaCode ask Claude Code for usage when it can’t read it): Unlocked runs your installed Claude Code once, `claude -p /usage` (a local command: no model call, nothing billed), with only its config folder, network and process settings (its telemetry, error reports, nonessential traffic and self-update turned off for this run), which lets Claude Code refresh and save its own login if it needs to, as when you open it (it may answer from its own snapshot instead). PandaCode never writes Claude Code's credentials | Whatever Claude Code itself contacts to refresh its login and read usage (Anthropic) | Only during a Claude usage check that can't read usage (an expired, rejected or missing login, a Keychain or network problem, a rate limit with no saved reading; never for an API-key or other non-subscription setup, a locked Keychain or a Keychain read you denied unless you press Refresh), at most once per Claude setup every 15 minutes (a Refresh you press may run it once more), less often while runs keep failing (up to every 2 hours), never two at once, and never inside a rate limit's server-set wait (after it, a new rate limit with no or an old saved reading may run it); never while the setting is off |
 | Public model price list (for cost estimates) | `raw.githubusercontent.com` | Daily |
 | PandaCode's own updates (`latest.json` on this repository's latest release) | `github.com` | At launch and about every 6 hours unless Settings → About → Updates is Off |
 | Jev decision model list (optional) | `openrouter.ai` | Only when you choose OpenRouter for Jev decisions and open the model menu or press Refresh; no key is sent |
 | Jev decisions on OpenRouter (optional) | `openrouter.ai` | Only when you choose OpenRouter in Settings → Tools → Add-ons → Jev and run a decision check; sends the selected evidence with your key |
 | Jev decisions on TypeSafe (optional, the default service): sends the selected evidence with your key | TypeSafe | Only when you save a TypeSafe key in Jev's setup and run a decision check |
 | AI-written commit messages (optional): the staged diff (or the whole working tree, if you turn that on), the changed file names and the last 20 commit subjects go to the agent chosen in Settings → Git → Commits | That agent's provider | Only when you ask for a message from the Changes view's commit bar; the agent writes text and never commits |
-| Cloud agents (optional): the task's checkout, prompt and harness login go to the machine you chose; PandaCode checks on its active runs | The cloud provider you connected | Only for tasks you start on a cloud provider; while a run is active and at launch to re-attach |
+| Cloud agents (optional): the task's checkout, prompt and harness login go to the machine you chose; Unlocked checks on its active runs | The cloud provider you connected | Only for tasks you start on a cloud provider; while a run is active and at launch to re-attach |
 | Model routing profiler (optional): `model.int8.onnx` and `tokenizer.json`, from a pinned commit, verified by SHA-256 | `raw.githubusercontent.com` | Once, the first time you turn on a team (with routing on) or click Download or Route in Settings → Agents → Model routing; never at launch, and never on macOS older than 13.4 or on Intel Mac, x86_64 Linux and x86_64 Windows builds |
-| PandaCode Connect (optional): GitHub sign-in, then the relay that forwards your devices' end-to-end encrypted messages | `github.com`, the PandaCode relay | Only after you sign in under Settings → Connections → Remote access; nothing before |
+| Unlocked Connect (optional): GitHub sign-in, then the relay that forwards your devices' end-to-end encrypted messages | `github.com`, the PandaCode relay | Only after you sign in under Settings → Connections → Remote access; nothing before |
 | Push notifications (optional, mobile app): the relay sends a generic alert ("A task finished") with a `pandacode://inbox` link to your phone's device token, never task content | Apple Push Notification service, Firebase Cloud Messaging (sent by the PandaCode relay) | Only after you allow notifications in the mobile app while signed in to Connect |
 | Voice input with a speech service (optional): recorded audio, selected model and optional language, authenticated with your speech key | The transcription endpoint you configure (OpenAI, Groq, Mistral or your local/custom server) | Only with that service chosen, when you stop or transcribe a recording (Stop, Enter, Transcribe recording, Retry) or when switching threads or anything else closes the prompt box mid-recording while PandaCode keeps running; automatic stops (the two-minute or 16 MiB limit, or a failing microphone) keep the audio until you press Transcribe recording; with **This device**, audio never leaves your computer |
 | Local speech models (optional): the model file you pick and, with the first one, the Silero voice-activity model (about 1 MB), from a pinned revision, verified by SHA-256 | `huggingface.co`, `*.huggingface.co` and the download CDN `*.hf.co` | Only when you click Download in Settings → Voice; nothing at launch, while browsing models or while dictating |
@@ -393,26 +393,26 @@ PandaCode does not include provider plans or usage.
 
 [omp (Oh My Pi)](https://github.com/can1357/oh-my-pi), a Pi fork that runs on Bun, installs with `bun install -g @oh-my-pi/pi-coding-agent`; sign in through `omp` itself. PandaCode drives it with the same RPC bridge as Pi and passes `--approval-mode yolo` so the bridge stays the only approval gate.
 
-[DeepSeek](https://platform.deepseek.com/api_keys) installs with `npm i -g @deepseek-ai/dsh`; PandaCode launches `dsh --profile acp`. An API key is optional (Settings → Agents → Providers, or `DEEPSEEK_API_KEY`); dsh can use its own stored credentials. With a saved key (or `DEEPSEEK_API_KEY`), the Usage dialog shows the account balance from `api.deepseek.com`.
+[DeepSeek](https://platform.deepseek.com/api_keys) installs with `npm i -g @deepseek-ai/dsh`; Unlocked launches `dsh --profile acp`. An API key is optional (Settings → Agents → Providers, or `DEEPSEEK_API_KEY`); dsh can use its own stored credentials. With a saved key (or `DEEPSEEK_API_KEY`), the Usage dialog shows the account balance from `api.deepseek.com`.
 
-[Command Code](https://commandcode.ai/docs/acp) installs with `npm i -g command-code` (Node 22 or newer); PandaCode launches `command-code acp`. Sign in once with `command-code login`, or save an API key in Settings → Agents → Providers (or set `COMMAND_CODE_API_KEY`); either one authenticates the same account, and several accounts can each use a named connection with its own `COMMAND_CODE_API_KEY`. With a saved key (or `COMMAND_CODE_API_KEY`), the Usage dialog shows the plan's monthly credits and its 5-hour and weekly limits from `api.commandcode.ai`.
-[Cline](https://docs.cline.bot/usage/cli-overview) installs with `npm i -g cline`; PandaCode launches `cline --acp`. Sign in once with `cline auth` (or set `CLINE_API_KEY`); the provider and models chosen in Cline apply. See [provider details](docs/providers.md#cline).
+[Command Code](https://commandcode.ai/docs/acp) installs with `npm i -g command-code` (Node 22 or newer); Unlocked launches `command-code acp`. Sign in once with `command-code login`, or save an API key in Settings → Agents → Providers (or set `COMMAND_CODE_API_KEY`); either one authenticates the same account, and several accounts can each use a named connection with its own `COMMAND_CODE_API_KEY`. With a saved key (or `COMMAND_CODE_API_KEY`), the Usage dialog shows the plan's monthly credits and its 5-hour and weekly limits from `api.commandcode.ai`.
+[Cline](https://docs.cline.bot/usage/cli-overview) installs with `npm i -g cline`; Unlocked launches `cline --acp`. Sign in once with `cline auth` (or set `CLINE_API_KEY`); the provider and models chosen in Cline apply. See [provider details](docs/providers.md#cline).
 
-[Kilo Code](https://kilo.ai/docs/code-with-ai/platforms/cli) installs with `npm i -g @kilocode/cli`; sign in with `kilo auth login`, then select **Kilo Code** in PandaCode. PandaCode launches `kilo acp` and uses Kilo's configured providers and models. See [provider details](docs/providers.md#kilo-code).
+[Kilo Code](https://kilo.ai/docs/code-with-ai/platforms/cli) installs with `npm i -g @kilocode/cli`; sign in with `kilo auth login`, then select **Kilo Code** in Unlocked. Unlocked launches `kilo acp` and uses Kilo's configured providers and models. See [provider details](docs/providers.md#kilo-code).
 
-Muse Code installs with Meta's launcher into `~/.local/bin/muse`; run `muse login` once in a terminal. PandaCode launches `muse serve` and speaks MSP, Muse's JSON-RPC session protocol, with its sandbox and approval modes; see [docs/providers.md](docs/providers.md#muse-code) for what each mode does and what Muse cannot express.
+Muse Code installs with Meta's launcher into `~/.local/bin/muse`; run `muse login` once in a terminal. Unlocked launches `muse serve` and speaks MSP, Muse's JSON-RPC session protocol, with its sandbox and approval modes; see [docs/providers.md](docs/providers.md#muse-code) for what each mode does and what Muse cannot express.
 
 Antigravity runs Google's `agy_acp_server`, or `agy acp --process-per-session` through the `agy` CLI when that server isn't installed. See [provider details](docs/providers.md).
 
-[GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/set-up/install-copilot-cli) installs with `npm install -g @github/copilot`; run `copilot login` in a terminal, then select **GitHub Copilot CLI** in PandaCode. PandaCode launches the local `copilot` executable over ACP. The CLI manages its own sign-in. See [provider details](docs/providers.md#github-copilot-cli).
+[GitHub Copilot CLI](https://docs.github.com/en/copilot/how-tos/set-up/install-copilot-cli) installs with `npm install -g @github/copilot`; run `copilot login` in a terminal, then select **GitHub Copilot CLI** in Unlocked. Unlocked launches the local `copilot` executable over ACP. The CLI manages its own sign-in. See [provider details](docs/providers.md#github-copilot-cli).
 
-[Devin CLI](https://docs.devin.ai/cli) installs with `curl -fsSL https://cli.devin.ai/install.sh | bash` (or `brew install --cask devin-cli`, or the copy bundled with Devin Desktop); run `devin auth login` once in a terminal, then select **Devin CLI** in PandaCode. PandaCode launches `devin acp` with the CLI's own sign-in and lists every Devin model with its own thinking levels. See [provider details](docs/providers.md#devin-cli).
+[Devin CLI](https://docs.devin.ai/cli) installs with `curl -fsSL https://cli.devin.ai/install.sh | bash` (or `brew install --cask devin-cli`, or the copy bundled with Devin Desktop); run `devin auth login` once in a terminal, then select **Devin CLI** in Unlocked. Unlocked launches `devin acp` with the CLI's own sign-in and lists every Devin model with its own thinking levels. See [provider details](docs/providers.md#devin-cli).
 
-[ZCode](https://github.com/zai-org/ZCode) installs with its install script (`~/.local/bin/zcode`, Node 24); run `zcode` once in a terminal and sign in, then select **ZCode** in PandaCode. PandaCode talks to `zcode app-server` directly — the CLI's own protocol, since it exposes no ACP mode — listing every model the account can reach with its own reasoning levels. See [provider details](docs/providers.md#zcode).
+[ZCode](https://github.com/zai-org/ZCode) installs with its install script (`~/.local/bin/zcode`, Node 24); run `zcode` once in a terminal and sign in, then select **ZCode** in Unlocked. PandaCode talks to `zcode app-server` directly — the CLI's own protocol, since it exposes no ACP mode — listing every model the account can reach with its own reasoning levels. See [provider details](docs/providers.md#zcode).
 
-[Hermes Agent](https://hermes-agent.org) installs with `curl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install.sh | bash`; run `hermes acp --setup` or configure `~/.hermes/config.yaml`, then select **Hermes Agent** in PandaCode. PandaCode launches `hermes acp` and uses Hermes' configured provider and models. See [provider details](docs/providers.md#hermes-agent).
+[Hermes Agent](https://hermes-agent.org) installs with `curl -fsSL https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install.sh | bash`; run `hermes acp --setup` or configure `~/.hermes/config.yaml`, then select **Hermes Agent** in Unlocked. Unlocked launches `hermes acp` and uses Hermes' configured provider and models. See [provider details](docs/providers.md#hermes-agent).
 
-[Cursor CLI](https://cursor.com/docs/cli/overview) installs with `curl https://cursor.com/install -fsS | bash`; run `agent login` once in a terminal (or set `CURSOR_API_KEY`), then select **Cursor CLI** in PandaCode. PandaCode launches `agent acp` with the CLI's own sign-in and lists the models on your Cursor plan, each with its own thinking levels. See [provider details](docs/providers.md#cursor-cli).
+[Cursor CLI](https://cursor.com/docs/cli/overview) installs with `curl https://cursor.com/install -fsS | bash`; run `agent login` once in a terminal (or set `CURSOR_API_KEY`), then select **Cursor CLI** in Unlocked. Unlocked launches `agent acp` with the CLI's own sign-in and lists the models on your Cursor plan, each with its own thinking levels. See [provider details](docs/providers.md#cursor-cli).
 
 ## Build from source
 
@@ -457,14 +457,14 @@ is the one place for [worktrees](docs/worktrees.md): an unstarted task moves int
 a new worktree in place, a started one spawns a sibling task, and settling a
 clean worktree task offers to remove its checkout and merged branch.
 
-Pick **Board** from the view menu beside the PandaCode name to manage tasks by
+Pick **Board** from the view menu beside the Unlocked name to manage tasks by
 status. Choose **Team** in the composer for an automatic team, or set up an architect
 and workers. Each agent turn is one card, with its tool calls behind the header;
 approval requests wait in the bar above the prompt.
 
 On macOS and Windows, closing the window hides it and running agents keep going; the
 menu bar item, the Dock or launching the app again brings it back. On Linux, closing
-the window quits PandaCode.
+the window quits Unlocked.
 
 The branch chip also switches the project checkout to `main` or another local
 branch, and in a worktree task offers **Merge into main**: it merges the
@@ -489,7 +489,7 @@ On macOS, if folder access is denied, use **Browse** to select the folder, or
 allow PandaCode under **System Settings → Privacy & Security → Files & Folders**.
 
 The thread shows one of eight live scenes that follows the time of day, and each
-thread keeps its own. PandaCode also includes [21 anime scenery wallpapers](docs/wallpapers.md), a different morning,
+thread keeps its own. Unlocked also includes [21 anime scenery wallpapers](docs/wallpapers.md), a different morning,
 afternoon and night scene for each weekday: turn them on in **Settings →
 Appearance → Wallpapers**. You can also import VS Code color themes.
 
