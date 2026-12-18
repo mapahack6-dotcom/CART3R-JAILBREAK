@@ -4,12 +4,12 @@ import { appUpdates, describeUpdate, type UpdateMode } from './app-updates';
 
 /** Public project links. Opening one is user-initiated; only the update check runs on its own. */
 export const PROJECT_LINKS = {
-  repository: 'https://github.com/aicodeking/pandacode',
-  issues: 'https://github.com/aicodeking/pandacode/issues',
-  releases: 'https://github.com/aicodeking/pandacode/releases',
-  license: 'https://github.com/aicodeking/pandacode/blob/main/LICENSE',
+  repository: 'https://github.com/mapahack6-dotcom/CART3R-JAILBREAK',
+  issues: 'https://github.com/mapahack6-dotcom/CART3R-JAILBREAK/issues',
+  releases: 'https://github.com/mapahack6-dotcom/CART3R-JAILBREAK/releases',
+  license: 'https://github.com/mapahack6-dotcom/CART3R-JAILBREAK/blob/main/LICENSE',
   /** The browser preview's fallback; the app opens its bundled copy (tauri.conf.json resources). */
-  notices: 'https://github.com/aicodeking/pandacode/blob/main/THIRD_PARTY_NOTICES.md',
+  notices: 'https://github.com/mapahack6-dotcom/CART3R-JAILBREAK/blob/main/THIRD_PARTY_NOTICES.md',
 } as const;
 
 const link = (label: string, url: string) =>
@@ -18,8 +18,9 @@ const link = (label: string, url: string) =>
 /** The About group: app version, license, updates from GitHub Releases, and links. */
 export function aboutSettingsHtml(): string {
   return `<div class="settings-group settings-about" aria-labelledby="settings-about-heading">
-    <div class="setting-row"><div><strong id="settings-about-heading">About PandaCode</strong><small class="settings-about-version">Version …</small></div></div>
-    <div class="setting-row"><div><strong>License</strong><small>Open source (MIT-based). No account, no telemetry.</small></div><div class="settings-row-actions">${link('PandaCode License', PROJECT_LINKS.license)}<button type="button" class="secondary-button" data-about-notices>Third-party notices${icon('forward')}</button></div></div>
+    <div class="setting-row"><div><strong id="settings-about-heading">About CART3R.JAILBREAK</strong><small class="settings-about-version">Version …</small></div></div>
+    <div class="setting-row"><div><strong>Upstream attribution</strong><small>This is a fork of PandaCode. The upstream attribution is retained under its license.</small></div><div class="settings-row-actions">${link('PandaCode upstream', 'https://github.com/aicodeking/pandacode')}</div></div>
+    <div class="setting-row"><div><strong>License</strong><small>Open source (MIT-based). No account, no telemetry.</small></div><div class="settings-row-actions">${link('CART3R.JAILBREAK License', PROJECT_LINKS.license)}<button type="button" class="secondary-button" data-about-notices>Third-party notices${icon('forward')}</button></div></div>
     <div class="setting-row settings-updates"><div><strong>Updates</strong><small class="settings-update-status" aria-live="polite">Checks GitHub Releases automatically.</small></div><div class="settings-row-actions"><button type="button" class="secondary-button settings-update-action" hidden></button>${link('Releases', PROJECT_LINKS.releases)}</div></div>
     <div class="setting-row settings-updates-auto"><div><strong>Update mode</strong><small>Automatic restarts when no agent is working; Notify me asks first.</small></div><select class="settings-select" data-update-mode aria-label="Update mode"><option value="automatic">Automatic</option><option value="notify">Notify me</option><option value="off">Off</option></select></div>
     <div class="setting-row"><div><strong>Source code</strong><small>Report bugs and follow development.</small></div><div class="settings-row-actions">${link('GitHub repository', PROJECT_LINKS.repository)}${link('Issues', PROJECT_LINKS.issues)}</div></div>
