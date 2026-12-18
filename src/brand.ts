@@ -1,6 +1,6 @@
-/** Central product identity for the desktop shell. */
-export const APP_NAME = 'CART3R.JAILBREAK';
-export const APP_FULL_NAME = 'CART3R.JAILBREAK';
-export const APP_SLUG = 'cart3r-jailbreak';
-export const IDENTIFIER = 'com.cart3r.jailbreak';
-export const TAGLINE = 'native AI coding workspace';
+/** Canonical product identity for the desktop shell. */
+export const APP_NAME = 'Unlocked By ░P░O░M░E░R░O░L░';
+export const APP_FULL_NAME = APP_NAME;
+export const APP_SLUG = 'unlocked-by-pomerol';
+export const IDENTIFIER = 'com.pomerol.unlocked';
+export const TAGLINE = 'AI coding workspace by Pomerol';
