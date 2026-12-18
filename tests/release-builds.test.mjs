@@ -15,5 +15,7 @@ test('the website and README advertise only the supported Unlocked Windows build
   assert.match(readme, /Unlocked releases/);
   assert.match(workflow, /runs-on: windows-latest/);
   assert.match(workflow, /Unlocked-By-POMEROL-Windows-x64/);
+  assert.match(workflow, /Unlocked-By-POMEROL-Screenshot-Windows-x64/);
+  assert.match(workflow, /Unlocked-By-POMEROL-Windows\.png/);
   assert.doesNotMatch(site + readme, /PandaCode-(?:macOS|Windows|Linux)/);
 });
