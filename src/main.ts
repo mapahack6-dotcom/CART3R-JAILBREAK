@@ -178,7 +178,6 @@ import { githubEnabled, referenceNumbers } from './github-links';
 // The board heading draws GitHub's Import button, so its sheet stays in the shell.
 import './github.css';
 import { autoSettleEnabled, autoSettleRemoveEnabled, mergedTransition, shouldAutoSettle, shouldRemoveWorktree } from './auto-settle';
-import { mountUpdatePill, startAppUpdates } from './app-updates';
 import { addToastClose, labelToastShortcut, wireToastKeys } from './toast-keys';
 import { keepToastClear, onTranscriptClearanceChange, setTranscriptRoom, transcriptRoom, transcriptTailSpacer } from './toast-clearance';
 import { createTailEase } from './tail-room';
@@ -12646,9 +12645,6 @@ function correctProvisionalTask(task: Session): Promise<'ok' | 'missing' | 'stal
 function showMissingHarness(s: Session): void {
   showComposerNote(s, 'This agent is not installed. Open Settings to check your installed agents.');
 }
-// PandaCode's own updates: checked on GitHub Releases, installed when no agent is working.
-const updates = startAppUpdates({ busy: () => state.sessions.some(task => isRunning(task.id)), notify, notifyError });
-mountUpdatePill($('#update-status') as HTMLButtonElement, updates);
 const agentUpdates = initializeAgentUpdates({
   modal, closeModal, report, providers: () => state.providers,
   providersChanged: async () => { await discoverSettingsProviders(); refreshModelLabels(); slashPicker?.refresh(true); },
