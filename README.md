@@ -11,8 +11,7 @@ CART3R.JAILBREAK retains the upstream PandaCode license and third-party notices.
 The PandaCode License is MIT-based and requires public forks to retain this attribution
 in the README and in a user-visible place in the application. See [LICENSE](LICENSE).
 
-Windows x64 is the first target. Release installers will be published here after the
-branding, updater signing and Windows build pipeline are configured. Until then,
+Windows x64 is the first target. Windows release builds are validated by the repository's Windows CI workflow. Until then,
 follow the development setup below to build from source.
 
 <p align="center">
