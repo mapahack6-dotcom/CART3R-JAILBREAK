@@ -1,3 +1,5 @@
+import { APP_NAME } from './brand';
+document.title = APP_NAME;
 import { copyToClipboard } from './clipboard.ts';
 import { decodeHandoff, historicalProvider } from './provider-handoff';
 import { ACCOUNT_SWITCH_PREFIX, accountSwitchDetail } from './account-switch-note';
@@ -176,7 +178,6 @@ import { githubEnabled, referenceNumbers } from './github-links';
 // The board heading draws GitHub's Import button, so its sheet stays in the shell.
 import './github.css';
 import { autoSettleEnabled, autoSettleRemoveEnabled, mergedTransition, shouldAutoSettle, shouldRemoveWorktree } from './auto-settle';
-import { mountUpdatePill, startAppUpdates } from './app-updates';
 import { addToastClose, labelToastShortcut, wireToastKeys } from './toast-keys';
 import { keepToastClear, onTranscriptClearanceChange, setTranscriptRoom, transcriptRoom, transcriptTailSpacer } from './toast-clearance';
 import { createTailEase } from './tail-room';
@@ -882,7 +883,7 @@ const softwareRenderer = (new URLSearchParams(location.search).get('gpu') === 'p
 const $app = document.querySelector<HTMLDivElement>('#app')!;
 $app.innerHTML = `<div class="workspace${state.inspector ? '' : ' inspector-closed'}" data-tauri-drag-region>
   <aside id="workspace-sidebar" class="sidebar" aria-label="Projects and tasks">
-    <div class="brand" data-tauri-drag-region><button type="button" class="brand-name" aria-label="Replay PandaCode animation" data-tauri-drag-region="false">PandaCode</button>${button('view-menu', 'Workspace view: Conversation', 'thread', 'view-menu', 'id="view-menu" data-tip="Workspace view: Conversation" aria-haspopup="menu" aria-expanded="false"')}</div>
+    <div class="brand" data-tauri-drag-region><button type="button" class="brand-name" aria-label="Replay Unlocked animation" data-tauri-drag-region="false">Unlocked</button>${button('view-menu', 'Workspace view: Conversation', 'thread', 'view-menu', 'id="view-menu" data-tip="Workspace view: Conversation" aria-haspopup="menu" aria-expanded="false"')}</div>
     <div class="sidebar-actions"><button class="new-task-button" data-action="new-task" aria-label="New task ${shortcut('N')}" aria-keyshortcuts="Meta+N Control+N" data-tip="New task (${shortcut('N')})">${icon('plus')}<span>New task</span><kbd>${shortcut('N')}</kbd></button><button class="new-chat-button" data-action="new-chat" aria-label="New chat" data-tip="New chat (no project)">${icon('chat')}<span>New chat</span></button><button class="search-trigger" data-action="search" aria-label="Search everything" aria-keyshortcuts="Meta+K Control+K" data-tip="Search everything (${shortcut('K')})">${icon('search')}<span>Search</span><kbd>${shortcut('K')}</kbd></button></div>
     <div class="sidebar-projects"><button id="project-filter" class="project-filter" data-action="filter-projects" aria-label="Filter projects" aria-haspopup="dialog" aria-expanded="false"><span data-filter-label>All projects</span>${icon('down')}</button><button id="sidebar-sort" class="icon-button sidebar-sort" data-action="sidebar-sort" aria-label="Sort and view" data-tip="Sort and view" aria-haspopup="menu" aria-expanded="false">${SORT_ICON}</button>${button('import-conversations', 'Import conversations', 'download', 'import-trigger', 'data-tip="Import conversations"')}${button('add-project', 'Open project', 'plus', '', 'data-tip="Open project"')}</div>
     <div class="sidebar-search">${FILTER_ICON}<input id="sidebar-filter" type="search" aria-label="Filter tasks" placeholder="Filter tasks" autocomplete="off" spellcheck="false" maxlength="200" aria-keyshortcuts="/"><button type="button" class="sidebar-search-clear" data-action="clear-sidebar-filter" tabindex="-1" aria-label="Clear filter" data-tip="Clear filter">${icon('close')}</button></div>
@@ -2809,7 +2810,7 @@ function loadModels(id: ProviderId): Promise<ProviderModel[]> {
   return pending;
 }
 
-/* Another computer's catalog (PandaCode Connect): kept per device, never in state.providers. */
+/* Another computer's catalog (Unlocked Connect): kept per device, never in state.providers. */
 type RemoteCatalog<T> = Map<string, { pending: Promise<T>; timer: ReturnType<typeof setTimeout> }>;
 const remoteCatalogs: RemoteCatalog<Provider[]> = new Map();
 const remoteModelCatalogs: RemoteCatalog<ProviderModel[]> = new Map();
@@ -4181,7 +4182,7 @@ async function openMessageAttachment(element: HTMLElement): Promise<void> {
   if (relative && item.kind !== 'folder') { await openFile(relative, 'file'); return; }
   if (!/^(?:\/|[A-Za-z]:[\\/])/.test(item.path)) throw new Error(`${item.name} was dropped from a browser, so its location is unknown.`);
   if (webMode) {
-    const dialog = modal(item.name, `<p class="dialog-description">This path is on the PandaCode machine and can’t be revealed from a browser tab.</p><pre class="message-attachment-raw">${escape(item.path)}</pre><div class="dialog-footer"><button type="button" class="secondary-button" data-action="close-dialog">Close</button><button type="button" class="primary-button" data-copy-attachment-path>${icon('copy')}Copy path</button></div>`, 'message-attachment-dialog');
+    const dialog = modal(item.name, `<p class="dialog-description">This path is on the Unlocked machine and can’t be revealed from a browser tab.</p><pre class="message-attachment-raw">${escape(item.path)}</pre><div class="dialog-footer"><button type="button" class="secondary-button" data-action="close-dialog">Close</button><button type="button" class="primary-button" data-copy-attachment-path>${icon('copy')}Copy path</button></div>`, 'message-attachment-dialog');
     dialog.querySelector<HTMLButtonElement>('[data-copy-attachment-path]')?.addEventListener('click', () => copyInGesture(item.path, 'Path copied', 'Couldn’t copy the path. Select it above and copy it instead.'));
     return;
   }
@@ -6540,7 +6541,7 @@ function reportVisibleSessions(force = false): Promise<unknown> | undefined {
   // A failed report is sent again by the next change: Rust still holds the old set and drops this one's live events.
   return visibleSessionRequest = call('set_visible_session', payload).catch(error => {
     if (visibleSessionReport === key) visibleSessionReport = '';
-    console.warn('PandaCode: could not report the visible threads', error);
+    console.warn('Unlocked: could not report the visible threads', error);
   });
 }
 function selectSession(id: string, focusComposer = false, initialScroll?: InitialScroll, draftPaint?: Promise<void>, known?: OpenThreadPayload): Promise<void> {
@@ -7104,7 +7105,7 @@ async function repointProject(p: Project, prompt: string): Promise<Project | nul
   notify(`Relinked ${updated.name}`);
   return updated;
 }
-/** A project folder renamed or moved outside PandaCode: pick its new location and repoint the project. */
+/** A project folder renamed or moved outside Unlocked: pick its new location and repoint the project. */
 async function locateProjectFolder(): Promise<void> {
   const p = project();
   if (!p || isChatProject(p)) return;
@@ -7255,7 +7256,7 @@ async function performSlashAction(action: string, argumentsText: string, task: S
     }
     case 'btw': { const refusal = btwRefusal(task); if (refusal) throw new Error(refusal); openBtw(); if (argumentsText) await sendBtw(argumentsText); else btwPanel.focus(); break; }
     case 'pwd': modal('Working directory', `<p class="dialog-description">${escape(workspacePath())}</p>`); break;
-    default: throw new Error('This command is not available in PandaCode yet.');
+    default: throw new Error('This command is not available in Unlocked yet.');
   }
 }
 
@@ -7597,7 +7598,7 @@ async function fileContext(s: Session, path: string): Promise<string> {
   return `\n\nFile context: ${path}\n\`\`\`\n${content.slice(0, 32768)}${content.length > 32768 ? '\n[Context truncated at 32 KiB]' : ''}\n\`\`\``;
 }
 /** `/wake` is handled here for every harness, so it works whether or not the CLI knows it. */
-const WAKE_SLASH: SlashCommand = { id: 'pandacode:wake', name: '/wake', description: 'Wake this thread later', argumentHint: '[30m | 9:00 | tomorrow] [message]', kind: 'action', source: 'PandaCode' };
+const WAKE_SLASH: SlashCommand = { id: 'pandacode:wake', name: '/wake', description: 'Wake this thread later', argumentHint: '[30m | 9:00 | tomorrow] [message]', kind: 'action', source: 'Unlocked' };
 function withWake(catalog: { commands: SlashCommand[]; warnings: string[] }): { commands: SlashCommand[]; warnings: string[] } {
   return catalog.commands.some(command => command.name === '/wake') ? catalog : { ...catalog, commands: [WAKE_SLASH, ...catalog.commands] };
 }
@@ -10210,7 +10211,7 @@ async function showFolderMenu(heading: HTMLElement, point?: { x: number; y: numb
   await showChoices(anchor, { title: 'Project actions', point, actions: true, width: 280, items: [
     { id: 'new', label: 'New task', icon: 'plus' },
     { id: 'collapse', label: 'Collapse other projects', icon: 'folder' },
-    // A browser tab cannot reveal a folder on the PandaCode machine.
+    // A browser tab cannot reveal a folder on the Unlocked machine.
     ...(webMode || unreadableFields(project).includes('path') ? [] : [{ id: 'reveal', label: REVEAL_LABEL, icon: 'folder', separator: true }]),
     { id: 'remove', label: 'Remove project…', icon: 'trash', danger: true, separator: true },
   ], onSelect: async choice => {
@@ -10394,7 +10395,7 @@ async function showDefaultModel(anchor: HTMLElement): Promise<void> {
 }
 function showDeleteTask(task = session()): void {
   if (!task || isRunning(task.id) || taskBusyConfiguring(task.id)) return;
-  const dialog = modal('Delete task?', `<form id="delete-task-form"><p class="delete-task-name">${escape(task.title)}</p><p class="delete-task-description">Permanently delete this conversation and its worker history from PandaCode? This cannot be undone. Its terminal tabs close and running commands may stop. Project files and worktrees stay.</p><p class="delete-task-error" role="alert" hidden></p><div class="dialog-footer"><button type="button" class="secondary-button" data-action="close-dialog">Cancel</button><button type="submit" class="secondary-button delete-task-confirm">Delete task</button></div></form>`, 'delete-task-dialog');
+  const dialog = modal('Delete task?', `<form id="delete-task-form"><p class="delete-task-name">${escape(task.title)}</p><p class="delete-task-description">Permanently delete this conversation and its worker history from Unlocked? This cannot be undone. Its terminal tabs close and running commands may stop. Project files and worktrees stay.</p><p class="delete-task-error" role="alert" hidden></p><div class="dialog-footer"><button type="button" class="secondary-button" data-action="close-dialog">Cancel</button><button type="submit" class="secondary-button delete-task-confirm">Delete task</button></div></form>`, 'delete-task-dialog');
   const form = dialog.querySelector<HTMLFormElement>('#delete-task-form')!;
   const confirm = form.querySelector<HTMLButtonElement>('[type="submit"]')!;
   const error = form.querySelector<HTMLElement>('[role="alert"]')!;
@@ -10593,13 +10594,13 @@ function closeSettings(): void {
   (settingsReturnFocus?.isConnected ? settingsReturnFocus : $('#prompt'))?.focus({ preventScroll: true });
   settingsReturnFocus = null;
 }
-/** Light and dark belong to PandaCode's palette; switching leaves a VS Code theme. */
+/** Light and dark belong to Unlocked's palette; switching leaves a VS Code theme. */
 function toggleTheme(): void {
   const vsix = palette.vsix;
   const next = currentTheme() === 'dark' ? 'light' : 'dark';
   if (vsix) palette.setVsix(null);
   setTheme(next); renderThemeToggle();
-  if (vsix) notify(`${vsix.name} turned off · PandaCode ${next}`);
+  if (vsix) notify(`${vsix.name} turned off · Unlocked ${next}`);
   if (settingsView) { closeSettings(); void showSettings('appearance'); }
 }
 let colorsSettingsCleanup: (() => void) | undefined;
@@ -10882,7 +10883,7 @@ const userProjects = (): Project[] => state.projects.filter(project => !botProje
 /** Whether a task runs as a projectless chat. */
 const chatTask = (task: Session | undefined): boolean => Boolean(task && isChatProject(projectOf(task.projectId)));
 const designModeAvailable = (task: Session): boolean => !task.remoteDevice && !task.cloud && !chatTask(task);
-/* PandaCode Connect. A new task can start on another computer: the context bar offers the
+/* Unlocked Connect. A new task can start on another computer: the context bar offers the
  * signed-in account's targets; the started task is an ordinary session with `remoteDevice`. */
 const remoteHost: RemoteHost = {
   call, listen: (name, callback) => subscribe(name as 'remote://status', callback), notify, notifyError, openUrl: url => openExternalUrl(url),
@@ -12644,9 +12645,6 @@ function correctProvisionalTask(task: Session): Promise<'ok' | 'missing' | 'stal
 function showMissingHarness(s: Session): void {
   showComposerNote(s, 'This agent is not installed. Open Settings to check your installed agents.');
 }
-// PandaCode's own updates: checked on GitHub Releases, installed when no agent is working.
-const updates = startAppUpdates({ busy: () => state.sessions.some(task => isRunning(task.id)), notify, notifyError });
-mountUpdatePill($('#update-status') as HTMLButtonElement, updates);
 const agentUpdates = initializeAgentUpdates({
   modal, closeModal, report, providers: () => state.providers,
   providersChanged: async () => { await discoverSettingsProviders(); refreshModelLabels(); slashPicker?.refresh(true); },

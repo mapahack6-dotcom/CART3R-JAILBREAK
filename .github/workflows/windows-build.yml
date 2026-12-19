@@ -1,0 +1,121 @@
+name: Windows desktop build
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: windows-desktop-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  windows-x64:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.head_ref || github.ref_name }}
+
+      - name: Install Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@6bed0761d98439e5a578e2877258200ad565ba87
+        with:
+          toolchain: '1.100.1'
+          targets: x86_64-pc-windows-msvc
+
+      - name: Cache Rust build
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Build frontend
+        run: npm run build
+
+      - name: Build native Windows application
+        run: cargo build --release --manifest-path src-tauri/Cargo.toml
+
+      - name: Smoke-test desktop executable
+        shell: pwsh
+        run: |
+          $exe = Resolve-Path "src-tauri/target/release/pandacode.exe"
+          $process = Start-Process -FilePath $exe -PassThru
+          Start-Sleep -Seconds 12
+          $process.Refresh()
+          if ($process.HasExited) {
+            throw "Desktop application exited during startup with code $($process.ExitCode)"
+          }
+          # Capture the real native window, not a mockup, for the project screenshots.
+          try {
+            Add-Type -AssemblyName System.Drawing
+            Add-Type -TypeDefinition @"
+          using System;
+          using System.Runtime.InteropServices;
+          public static class UnlockedWindowCapture {
+            [StructLayout(LayoutKind.Sequential)]
+            public struct RECT { public int Left; public int Top; public int Right; public int Bottom; }
+            [DllImport("user32.dll")]
+            public static extern bool GetWindowRect(IntPtr hWnd, out RECT rect);
+          }
+          "@
+            $process.Refresh()
+            $handle = $process.MainWindowHandle
+            if ($handle -eq [IntPtr]::Zero) { throw "The desktop window handle was not available." }
+            $rect = New-Object UnlockedWindowCapture+RECT
+            if (-not [UnlockedWindowCapture]::GetWindowRect($handle, [ref]$rect)) { throw "Could not read the desktop window bounds." }
+            $width = $rect.Right - $rect.Left
+            $height = $rect.Bottom - $rect.Top
+            if ($width -lt 400 -or $height -lt 300) { throw "The desktop window bounds are too small to capture." }
+            $bitmap = New-Object System.Drawing.Bitmap($width, $height)
+            $graphics = [System.Drawing.Graphics]::FromImage($bitmap)
+            $graphics.CopyFromScreen($rect.Left, $rect.Top, 0, 0, $bitmap.Size)
+            $bitmap.Save("Unlocked-By-POMEROL-Windows.png", [System.Drawing.Imaging.ImageFormat]::Png)
+            New-Item -ItemType Directory -Force -Path "docs/screenshots" | Out-Null
+            Copy-Item "Unlocked-By-POMEROL-Windows.png" "docs/screenshots/unlocked-windows.png" -Force
+            $graphics.Dispose()
+            $bitmap.Dispose()
+          } catch {
+            throw "Could not capture the real Unlocked desktop screenshot: $_"
+          }
+          Stop-Process -Id $process.Id -Force
+
+      - name: Commit real desktop screenshot
+        shell: pwsh
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/screenshots/unlocked-windows.png
+          git diff --cached --quiet
+          if ($LASTEXITCODE -ne 0) {
+            git commit -m "Add real Unlocked Windows desktop screenshot"
+            git push
+          }
+
+      - name: Publish native desktop screenshot
+        uses: actions/upload-artifact@v4
+        with:
+          name: Unlocked-By-POMEROL-Screenshot-Windows-x64
+          path: Unlocked-By-POMEROL-Windows.png
+          if-no-files-found: warn
+          retention-days: 14
+
+      - name: Publish Windows executable artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Unlocked-By-POMEROL-Windows-x64
+          path: src-tauri/target/release/pandacode.exe
+          if-no-files-found: error
+          retention-days: 14

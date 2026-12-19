@@ -97,7 +97,7 @@ test('the installer covers every published build', () => {
   assert.deepEqual(missing, []);
 });
 
-test('embedded pubkey matches tauri.conf.json', () => {
+test('Unlocked does not enable the upstream PandaCode updater', () => {
   const conf = JSON.parse(readFileSync(new URL('../../src-tauri/tauri.conf.json', import.meta.url)));
-  assert.equal(PUBKEY, conf.plugins.updater.pubkey);
+  assert.equal(conf.plugins?.updater, undefined);
 });

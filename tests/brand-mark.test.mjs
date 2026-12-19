@@ -12,14 +12,15 @@ const source = (await readFile(url, 'utf8'))
 const { desktopBrandLayout, desktopBrandFlight, desktopBrandFit } = await import(`data:text/javascript;base64,${Buffer.from(stripTypeScriptTypes(source)).toString('base64')}`);
 
 test('desktop perches and crossings follow unequal measured letter widths', () => {
-  const widths = [12, 9, 10, 11, 8, 14, 10, 11, 9];
+  const widths = [12, 9, 10, 11, 8, 14, 10, 11];
   let left = 0;
   const spans = widths.map(width => { const span = { left, width }; left += width; return span; });
-  const layout = desktopBrandLayout(spans, [14, 10, 10, 15, 10, 14, 10, 15, 10], 29);
+  const ascents = [14, 10, 10, 15, 10, 14, 10, 15];
+  const layout = desktopBrandLayout(spans, ascents, 29);
   assert.equal(layout.px[0], left + 12);
-  assert.equal(layout.px[1], spans[7].left + widths[7] / 2 + 3.2);
-  assert.equal(layout.px[2], spans[5].left + widths[5] / 2);
-  assert.deepEqual(layout.ph, [0, 14, 13]);
+  assert.equal(layout.px[1], spans.at(-1).left + widths.at(-1) / 2 + 3.2);
+  assert.equal(layout.px[2], spans[3].left + widths[3] / 2);
+  assert.deepEqual(layout.ph, [0, ascents.at(-1) - 1, ascents[3] - 1]);
   assert.equal(layout.width, layout.px[0] + 12.5);
   assert.equal(layout.baseline, 29);
   assert.ok(layout.passes.flat().every(Number.isFinite));

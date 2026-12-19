@@ -201,7 +201,10 @@ test('release CLIs report usage through a symlinked directory', async (t) => {
   }
 });
 
-test('signatures are checked against the app updater key by default', async (t) => {
-  const { directory } = await release(t);
-  await assert.rejects(verifyPublishAssets({ directory, releaseVersion, notes, repository, warn() {} }), /different key/);
+test('unsigned Unlocked builds do not require an upstream updater signing key', async (t) => {
+  const { directory } = await release(t, { signed: false });
+  assert.deepEqual(
+    await verifyPublishAssets({ directory, releaseVersion, notes, repository, warn() {} }),
+    { signed: false },
+  );
 });

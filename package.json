@@ -1,16 +1,16 @@
 {
-  "name": "pandacode",
+  "name": "unlocked-by-pomerol",
   "private": true,
   "version": "0.3.194",
-  "description": "Open-source desktop workspace for coding agents: Claude Code, Codex, Kimi Code, OpenCode and more.",
+  "description": "Unlocked By ░P░O░M░E░R░O░L░ — native desktop workspace for AI coding agents.",
   "license": "SEE LICENSE IN LICENSE",
-  "homepage": "https://github.com/aicodeking/pandacode#readme",
+  "homepage": "https://github.com/mapahack6-dotcom/CART3R-JAILBREAK#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/aicodeking/pandacode.git"
+    "url": "git+https://github.com/mapahack6-dotcom/CART3R-JAILBREAK.git"
   },
   "bugs": {
-    "url": "https://github.com/aicodeking/pandacode/issues"
+    "url": "https://github.com/mapahack6-dotcom/CART3R-JAILBREAK/issues"
   },
   "type": "module",
   "scripts": {

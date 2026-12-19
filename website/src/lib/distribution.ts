@@ -1,30 +1,24 @@
-// Where PandaCode lives. Builds are published on GitHub Releases. macOS builds are signed with
-// a Developer ID and notarized by Apple; update the Windows note once Authenticode signing lands.
-const repoUrl = 'https://github.com/aicodeking/pandacode';
+// Unlocked By ░P░O░M░E░R░O░L░ is currently validated for Windows x64.
+const repoUrl = 'https://github.com/mapahack6-dotcom/CART3R-JAILBREAK';
+const workflowUrl = `${repoUrl}/actions/workflows/windows-build.yml`;
 
 export const project = {
   repo: repoUrl,
   clone: `${repoUrl}.git`,
-  releases: `${repoUrl}/releases/latest`,
+  releases: `${repoUrl}/releases`,
   issues: `${repoUrl}/issues`,
   security: `${repoUrl}/security/policy`,
 };
 
-// Direct downloads: release assets keep these names, so /releases/latest/download/ always
-// points at the newest build. Each has a matching .sha256 beside it.
-const latest = `${repoUrl}/releases/latest/download`;
+// The Windows workflow publishes the tested executable as a downloadable artifact.
+// A signed installer and public release are not available yet.
 export const platformDownloads = [
-  { label: 'macOS', detail: 'Apple silicon', href: `${latest}/PandaCode-macOS-arm64.dmg` },
-  { label: 'macOS', detail: 'Intel', href: `${latest}/PandaCode-macOS-x64.dmg` },
-  { label: 'Windows', detail: 'x64', href: `${latest}/PandaCode-Windows-x64-setup.exe` },
-  { label: 'Windows', detail: 'arm64', href: `${latest}/PandaCode-Windows-arm64-setup.exe` },
-  { label: 'Linux', detail: 'x86_64', href: `${latest}/PandaCode-Linux-x86_64.AppImage` },
-  { label: 'Linux', detail: 'aarch64', href: `${latest}/PandaCode-Linux-aarch64.AppImage` },
+  { label: 'Windows', detail: 'x64 · CI build artifact', href: workflowUrl },
 ] as const;
 
 export const distribution = {
-  platforms: 'macOS · Windows · Linux',
+  platforms: 'Windows',
   hasNote: true,
-  requirements: 'Apple silicon or Intel · macOS 12+',
-  signingNotice: 'Signed and notarized by Apple.',
+  requirements: 'Windows 10 x64 or Windows 11 x64',
+  signingNotice: 'Unsigned testing builds only. A signed installer is not published yet.',
 };
